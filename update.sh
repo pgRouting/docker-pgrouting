@@ -13,17 +13,15 @@ versions=( "${versions[@]%/Dockerfile}" )
 # sort version numbers with highest last (so it goes first in .travis.yml)
 IFS=$'\n'; versions=( $(echo "${versions[*]}" | sort -V) ); unset IFS
 
-defaultDebianSuite='bullseye-slim'
+defaultDebianSuite='trixie-slim'
 declare -A debianSuite=(
     # https://github.com/docker-library/postgres/issues/582
-    [11]='bullseye-slim'
-    [12]='bullseye-slim'
-    [13]='bullseye-slim'
-    [14]='bullseye-slim'
-    [15]='bullseye-slim'
-    [16]='bullseye-slim'
-    [17]='bullseye-slim'
+    [14]='trixie-slim'
+    [15]='trixie-slim'
+    [16]='trixie-slim'
+    [17]='trixie-slim'
     [18]='trixie-slim'
+    [19]='trixie-slim'
 )
 
 defaultPostgisDebPkgNameVersionSuffix='3'
@@ -35,6 +33,7 @@ declare -A postgisDebPkgNameVersionSuffixes=(
     [3.4]='3'
     [3.5]='3'
     [3.6]='3'
+    [3.7]='3'
 )
 
 releaseUrl='https://api.github.com/repos/pgRouting/pgrouting/releases'
@@ -54,9 +53,6 @@ for version in "${versions[@]}"; do
     if [ "$suite" = "trixie" ]; then
       boostVersion="1.83.0"
       pqxxVersion="7.10"
-    elif [ "$suite" = "bullseye" ]; then
-      boostVersion="1.74.0"
-      pqxxVersion="6.4"
     else
       echo "Unknown debian version; stop"
       exit 1
