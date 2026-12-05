@@ -3,7 +3,7 @@ FROM postgis/postgis:18-3.6
 LABEL maintainer="pgRouting Project - https://pgrouting.org"
 
 ENV PGROUTING_VERSION=develop
-ENV PGROUTING_GIT_HASH=37797554f52613def04528ad22bf4234d5e2e476
+ENV PGROUTING_GIT_HASH=5e3fea48c8f50d93deb689a1e8dafe37934af87d
 
 RUN apt update \
  && apt install -y \
