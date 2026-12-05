@@ -1,4 +1,4 @@
-FROM postgis/postgis:18-3.6
+FROM postgis/postgis:18-3.7
 
 LABEL maintainer="pgRouting Project - https://pgrouting.org"
 

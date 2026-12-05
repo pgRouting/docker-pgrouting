@@ -1,6 +1,6 @@
 services:
   pgrouting:
-    image: pgrouting/pgrouting:18-3.6-develop
+    image: pgrouting/pgrouting:18-3.7-develop
     ports:
       - "5432:5432"
     volumes:

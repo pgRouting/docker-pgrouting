@@ -1,4 +1,4 @@
-FROM postgis/postgis:15-3.5
+FROM postgis/postgis:15-3.7
 
 LABEL maintainer="pgRouting Project - https://pgrouting.org"
 
@@ -8,13 +8,13 @@ ENV PGROUTING_SHA256=b8a5f0472934fdf7cda3fb4754d01945378d920cdaddc01f378617ddbb9
 RUN set -ex \
  && apt update \
  && apt install -y \
-        libboost-atomic1.74.0 \
-        libboost-chrono1.74.0 \
-        libboost-graph1.74.0 \
-        libboost-date-time1.74.0 \
-        libboost-program-options1.74.0 \
-        libboost-system1.74.0 \
-        libboost-thread1.74.0 \
+        libboost-atomic1.83.0 \
+        libboost-chrono1.83.0 \
+        libboost-graph1.83.0 \
+        libboost-date-time1.83.0 \
+        libboost-program-options1.83.0 \
+        libboost-system1.83.0 \
+        libboost-thread1.83.0 \
  && apt install -y \
         build-essential \
         cmake \
