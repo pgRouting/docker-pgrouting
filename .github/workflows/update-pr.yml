@@ -20,7 +20,7 @@ jobs:
 
     steps:
     - name: Checkout source
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
       with:
         persist-credentials: false
 
@@ -35,7 +35,7 @@ jobs:
         echo "updated=$(git status --porcelain | wc -l)" >> $GITHUB_OUTPUT
     - name: Create Pull Request
       if: steps.check-update.outputs.updated > 0
-      uses: peter-evans/create-pull-request@v7
+      uses: peter-evans/create-pull-request@v8
       with:
         commit-message: 'Update hashes and versions'
         branch: update-hashes-and-versions
