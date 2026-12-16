@@ -37,7 +37,11 @@ declare -A postgisDebPkgNameVersionSuffixes=(
 )
 
 releaseUrl='https://api.github.com/repos/pgRouting/pgrouting/releases'
-versionsJson="$(curl -fsSL "$releaseUrl")"
+curlAuth=()
+if [ -n "${GITHUB_TOKEN:-}" ]; then
+  curlAuth=(-H "Authorization: Bearer $GITHUB_TOKEN")
+fi
+versionsJson="$(curl -fsSL "${curlAuth[@]}" "$releaseUrl")"
 allVersions="$(
   sed <<< "$versionsJson" \
     -rne 's/^\s+"tag_name": "v([0-9.]+)",$/\1/p' \
