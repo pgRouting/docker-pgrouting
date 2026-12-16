@@ -14,13 +14,20 @@ jobs:
   make-update:
     name: Create update PR after make update
     runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      pull-requests: write
 
     steps:
     - name: Checkout source
       uses: actions/checkout@v4
+      with:
+        persist-credentials: false
 
     - name: Make update
       run: make update
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
     - name: Check update
       id: check-update

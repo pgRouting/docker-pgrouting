@@ -106,7 +106,7 @@ push-latest: tag-latest $(PUSH_LATEST_DEP)
 ### RULES FOR UPDATING ###
 
 update:
-	$(DOCKER) run --rm -v $$(pwd):/work -w /work buildpack-deps ./update.sh
+	$(DOCKER) run --rm -e GITHUB_TOKEN -v $$(pwd):/work -w /work buildpack-deps ./update.sh
 
 
 .PHONY: all build test-prepare test tag-latest push push-latest update \
