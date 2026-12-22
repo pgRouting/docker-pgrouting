@@ -37,7 +37,11 @@ declare -A postgisDebPkgNameVersionSuffixes=(
 )
 
 releaseUrl='https://api.github.com/repos/pgRouting/pgrouting/releases'
-versionsJson="$(curl -fsSL "$releaseUrl")"
+curlAuth=()
+if [ -n "${GITHUB_TOKEN:-}" ]; then
+  curlAuth=(-H "Authorization: Bearer $GITHUB_TOKEN")
+fi
+versionsJson="$(curl -fsSL "${curlAuth[@]}" "$releaseUrl")"
 allVersions="$(
   sed <<< "$versionsJson" \
     -rne 's/^\s+"tag_name": "v([0-9.]+)",$/\1/p' \
@@ -62,18 +66,12 @@ for version in "${versions[@]}"; do
       srcSha256=""
       pgroutingGitHash="$(git ls-remote https://github.com/pgrouting/pgrouting.git heads/${pgroutingVersion} | awk '{ print $1}')"
     else
-      ourVersions="$(grep -E "^$pgroutingVersion[.]" <<<"$allVersions")"
-      fullVersion=
-      for tryVersion in $ourVersions; do
-        if srcSha256="$(curl -sSL "https://github.com/pgRouting/pgrouting/archive/v${tryVersion}.tar.gz" | sha256sum | awk '{ print $1 }')" && [ -n "$srcSha256" ]; then
-          fullVersion="$tryVersion"
-          break
-        fi
-      done
+      fullVersion="$(grep -m1 -E "^$pgroutingVersion[.]" <<<"$allVersions" || true)"
       if [ -z "$fullVersion" ]; then
         echo >&2 "error: failed to find pgrouting full version for '$version'"
         exit 1
       fi
+      srcSha256="$(curl -fsSL --retry 3 "https://github.com/pgRouting/pgrouting/archive/v${fullVersion}.tar.gz" | sha256sum | awk '{ print $1 }')"
       # Overwrite pgroutingVersion
       pgroutingVersion="$fullVersion"
       pgroutingGitHash=""
