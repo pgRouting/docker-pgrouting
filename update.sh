@@ -52,10 +52,18 @@ for version in "${versions[@]}"; do
     
     if [ "$suite" = "trixie" ]; then
       boostVersion="1.83.0"
-      pqxxVersion="7.10"
+      pqxxVersion="8.0"
     else
       echo "Unknown debian version; stop"
       exit 1
+    fi
+
+    # PostgreSQL 18+ images keep data in a major version specific directory
+    # See: https://github.com/docker-library/postgres/pull/1259
+    if [ "$postgresVersion" -ge 18 ]; then
+      pgVolume="/var/lib/postgresql"
+    else
+      pgVolume="/var/lib/postgresql/data"
     fi
 
     if [ "$pgroutingVersion" == "develop" ] || [ "$pgroutingVersion" == "main" ]; then
@@ -89,7 +97,7 @@ for version in "${versions[@]}"; do
         mv "$version/README.md.template" "$version/README.md"
         sed -i 's/%%PG_MAJOR%%/'"$postgresVersion"'/g; s/%%POSTGIS_VERSION%%/'"$postgisVersion"'/g; s/%%PGROUTING_VERSION%%/'"$pgroutingVersion"'/g;' "$version/README.md"
         mv "$version/docker-compose.yml.template" "$version/docker-compose.yml"
-        sed -i 's/%%PG_MAJOR%%/'"$postgresVersion"'/g; s/%%POSTGIS_VERSION%%/'"$postgisVersion"'/g; s/%%PGROUTING_VERSION%%/'"$pgroutingVersion"'/g;' "$version/docker-compose.yml"
+        sed -i 's/%%PG_MAJOR%%/'"$postgresVersion"'/g; s/%%POSTGIS_VERSION%%/'"$postgisVersion"'/g; s/%%PGROUTING_VERSION%%/'"$pgroutingVersion"'/g; s#%%PG_VOLUME%%#'"$pgVolume"'#g;' "$version/docker-compose.yml"
         mv "$version/extra/Dockerfile.template" "$version/extra/Dockerfile"
         sed -i 's/%%PG_MAJOR%%/'"$postgresVersion"'/g; s/%%POSTGIS_VERSION%%/'"$postgisVersion"'/g; s/%%PGROUTING_VERSION%%/'"$pgroutingVersion"'/g; s/%%PQXX_VERSION%%/'"$pqxxVersion"'/g;' "$version/extra/Dockerfile"
         # libosmium2-dev on Trixie has incompatible C++ API changes; skip tools/osmium build temporarily

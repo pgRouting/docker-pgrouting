@@ -19,7 +19,7 @@ jobs:
       matrix:
         postgres: [14, 15, 16, 17, 18, 19]
         postgis: ['3.7']
-        pgrouting: ['3.7', '3.8', '4.0', 'main', 'develop']
+        pgrouting: ['3.8', '4.0', '4.1', 'main', 'develop']
 
     name: Build Docker image for ${{ matrix.postgres }}-${{ matrix.postgis }}-${{ matrix.pgrouting }}
     runs-on: ubuntu-24.04
