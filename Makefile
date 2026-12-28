@@ -1,7 +1,7 @@
 # When processing the rules for tagging and pushing container images with the
 # "latest" tag, the following variable will be the version that is considered
 # to be the latest.
-LATEST_VERSION=18-3.7-4.0
+LATEST_VERSION=18-3.7-4.1
 
 # The following logic evaluates VERSION variable that may have
 # been previously specified.
