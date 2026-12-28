@@ -1,15 +1,14 @@
 FROM pgrouting/pgrouting:14-3.7-develop
 
-ENV OSM2PGROUTING_VERSION=3.0.0
+ENV OSM2PGROUTING_VERSION=3.0.1
 
 # libpqxx-dev is pinned to the series of the runtime library installed below.
-# trixie-pgdg ships libpqxx-dev 8.x, whose headers need C++20, and osm2pgrouting
-# 3.0.0 does not build against it (fixed upstream by pgRouting/osm2pgrouting#328,
-# not yet released). Drop the pin once OSM2PGROUTING_VERSION includes that fix.
+# Otherwise a newer libpqxx-dev would link osm2pgrouting to a runtime library
+# that the autoremove at the end of the build deletes.
 
 RUN apt update \
  && apt install -y \
-        libpqxx-7.10 \
+        libpqxx-8.0 \
  && apt install -y \
         build-essential \
         cmake \
@@ -18,7 +17,7 @@ RUN apt update \
         libexpat1 \
         libexpat-dev \
         libosmium2-dev \
-        libpqxx-dev=7.10.* \
+        libpqxx-dev=8.0.* \
         zlib1g-dev \
  && cd /usr/local/src \
  && wget https://github.com/pgRouting/osm2pgrouting/archive/v${OSM2PGROUTING_VERSION}.tar.gz \
