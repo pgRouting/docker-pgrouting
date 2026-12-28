@@ -52,7 +52,7 @@ for version in "${versions[@]}"; do
     
     if [ "$suite" = "trixie" ]; then
       boostVersion="1.83.0"
-      pqxxVersion="7.10"
+      pqxxVersion="8.0"
     else
       echo "Unknown debian version; stop"
       exit 1
